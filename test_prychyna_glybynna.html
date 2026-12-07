@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Глибинна діагностика: тривога, лінь, апатія — AB Psychology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --burgundy: #7B1C2A; --burgundy-light: #A63D4A;
+  --burgundy-pale: #F5EAEC; --burgundy-mid: #C4737E;
+  --cream: #FAF7F2; --cream-border: #E4DAD0;
+  --gold: #C9A84C; --gold-light: #E8D5A3; --gold-pale: #FBF6EC;
+  --text-dark: #1E1410; --text-mid: #5A4A44; --text-light: #9A8A84;
+  --white: #FDFAF6;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Manrope', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 48px 20px 80px; }
+.wrap { width: 100%; max-width: 620px; }
+.header { text-align: center; margin-bottom: 48px; }
+.header-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text-dark); letter-spacing: 0.08em; text-decoration: none; display: inline-block; margin-bottom: 32px; }
+.header-logo span { color: var(--burgundy); }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 5vw, 38px); font-weight: 400; line-height: 1.2; margin-bottom: 12px; }
+.title em { font-style: italic; color: var(--burgundy); }
+.subtitle { font-size: 15px; color: var(--text-mid); line-height: 1.8; max-width: 480px; margin: 0 auto; }
+.progress-wrap { margin-bottom: 36px; }
+.progress-bar-bg { height: 3px; background: var(--cream-border); border-radius: 100px; overflow: hidden; margin-bottom: 8px; }
+.progress-bar-fill { height: 100%; background: var(--burgundy); border-radius: 100px; transition: width 0.4s ease; }
+.progress-text { font-size: 11px; color: var(--text-light); letter-spacing: 0.06em; }
+.step { display: none; }
+.step.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.card { background: var(--white); border-radius: 24px; padding: 36px 32px; border: 1px solid var(--cream-border); margin-bottom: 20px; }
+.q-num { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); opacity: 0.6; margin-bottom: 10px; }
+.q-text { font-family: 'Playfair Display', serif; font-size: clamp(17px, 3vw, 21px); font-weight: 400; line-height: 1.4; color: var(--text-dark); margin-bottom: 24px; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { padding: 14px 18px; border: 1.5px solid var(--cream-border); border-radius: 14px; cursor: pointer; font-size: 14px; color: var(--text-mid); line-height: 1.6; transition: all 0.2s; background: var(--cream); display: flex; justify-content: space-between; align-items: center; }
+.option:hover { border-color: var(--burgundy-mid); background: var(--burgundy-pale); color: var(--text-dark); }
+.option.selected { border-color: var(--burgundy); background: var(--burgundy-pale); color: var(--text-dark); font-weight: 500; }
+.option-score { font-size: 11px; color: var(--text-light); font-weight: 600; flex-shrink: 0; margin-left: 12px; }
+.btn-row { display: flex; gap: 12px; }
+.btn-next { flex: 1; background: var(--burgundy); color: var(--gold-light); border: none; padding: 15px 32px; border-radius: 100px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; }
+.btn-next:hover { background: var(--burgundy-light); transform: translateY(-1px); }
+.btn-next:disabled { background: var(--cream-border); color: var(--text-light); cursor: not-allowed; transform: none; }
+.btn-back { background: transparent; color: var(--text-mid); border: 1.5px solid var(--cream-border); padding: 15px 24px; border-radius: 100px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-back:hover { border-color: var(--text-mid); }
+.result { display: none; }
+.result.active { display: block; animation: fadeIn 0.4s ease; }
+.score-visual { background: var(--white); border-radius: 20px; padding: 28px; border: 1px solid var(--cream-border); margin-bottom: 20px; text-align: center; }
+.score-num { font-family: 'Playfair Display', serif; font-size: 64px; font-weight: 400; color: var(--burgundy); line-height: 1; margin-bottom: 8px; }
+.score-max { font-size: 13px; color: var(--text-light); }
+.score-bar-bg { height: 8px; background: var(--cream-border); border-radius: 100px; overflow: hidden; margin: 16px 0 8px; }
+.score-bar-fill { height: 100%; border-radius: 100px; transition: width 1s ease; }
+.score-label { font-size: 13px; font-weight: 600; }
+.result-card { background: var(--burgundy-pale); border-radius: 24px; padding: 36px 32px; border: 1px solid var(--burgundy-mid); margin-bottom: 24px; }
+.result-type { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); opacity: 0.7; margin-bottom: 12px; }
+.result-title { font-family: 'Playfair Display', serif; font-size: clamp(22px, 4vw, 30px); font-weight: 400; line-height: 1.3; margin-bottom: 16px; }
+.result-title em { font-style: italic; color: var(--burgundy); }
+.result-text { font-size: 15px; color: var(--text-mid); line-height: 1.85; margin-bottom: 20px; }
+.result-insights { display: flex; flex-direction: column; gap: 10px; }
+.insight { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--text-mid); line-height: 1.65; }
+.insight::before { content: '→'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.result-cta { background: var(--white); border-radius: 20px; padding: 24px; border: 1px solid var(--cream-border); margin-top: 20px; text-align: center; }
+.result-cta-text { font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+.btn-tg { display: block; background: var(--burgundy); color: var(--gold-light); padding: 14px; border-radius: 100px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; text-align: center; transition: all 0.2s; margin-bottom: 10px; }
+.btn-tg:hover { background: var(--burgundy-light); transform: translateY(-1px); }
+.btn-retry { display: block; text-align: center; font-size: 13px; color: var(--text-light); cursor: pointer; text-decoration: underline; }
+.page-footer { margin-top: 48px; text-align: center; font-size: 12px; color: var(--text-light); }
+.page-footer a { color: var(--burgundy); text-decoration: none; }
+.why { font-size: 13px; color: var(--text-light); margin: -12px 0 20px; }
+.bars { display:flex; flex-direction:column; gap:12px; text-align:left; }
+.bar-row { font-size:13px; color:var(--text-mid); }
+.bar-row b { font-weight:600; color:var(--text-dark); }
+.bar-bg { height:6px; background:var(--cream-border); border-radius:100px; overflow:hidden; margin-top:6px; }
+.bar-fill { height:100%; background:var(--burgundy); border-radius:100px; transition: width 1s ease; }
+.btn-ghost { display:block; border:1.5px solid var(--burgundy); color:var(--burgundy); padding:13px; border-radius:100px; font-size:14px; font-weight:600; text-decoration:none; text-align:center; margin-bottom:10px; }
+textarea{width:100%;min-height:90px;border:1.5px solid var(--cream-border);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:14px;background:var(--cream);color:var(--text-dark);resize:vertical;margin-bottom:18px}
+.lbl{font-size:14px;color:var(--text-dark);margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{padding:9px 14px;border:1.5px solid var(--cream-border);border-radius:100px;font-size:13px;cursor:pointer;background:var(--cream);color:var(--text-mid)}
+.chip.on{border-color:var(--burgundy);background:var(--burgundy-pale);color:var(--text-dark)}
+.sec{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+pre.rep{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.6;color:var(--text-mid);background:var(--cream);border:1px solid var(--cream-border);border-radius:14px;padding:16px;text-align:left;max-height:320px;overflow:auto;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <a href="https://t.me/Psikholog_Braslavskaya" class="header-logo">AB <span>Psychology</span></a>
+    <div class="eyebrow">Глибинна діагностика · для роботи з психологом</div>
+    <h1 class="title">Тривога, лінь, апатія:<br><em>звідки це береться</em></h1>
+    <p class="subtitle">Опитувальник перед консультацією. 15–20 хвилин: що турбує, як давно, що за цим стоїть і що вже відбувається з тілом і настроєм. Наприкінці ви отримаєте короткий результат для себе і текст відповідей, який можна надіслати мені. Відповіді нікуди не відправляються автоматично.</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="pf" style="width:0%"></div></div>
+    <div class="progress-text" id="pt"></div>
+  </div>
+  <div id="quiz"></div>
+  <div class="result" id="result"></div>
+  <div class="page-footer"><a href="https://t.me/Psikholog_Braslavskaya">AB Psychology · Альона Браславська</a></div>
+</div>
+<script>
+const TG = 'https://t.me/Psikholog_Braslavskaya';
+const OPTS = ['Ні, це не про мене', 'Інколи', 'Часто', 'Майже завжди'];
+const F4 = ['Жодного разу', 'Кілька днів', 'Понад половину днів', 'Майже щодня'];
+const CAUSES = {
+  res: { name: 'Виснаження', title: 'Сил <em>немає</em>',
+    text: 'Схоже, ресурс зараз на нулі. Коли сил мало, мозок економить і відкладає все, що не горить. Звідси відчуття «лінь». Сварка тут не допомагає: сил від неї не додається, а сорому більшає.',
+    ins: ['Перше питання: що мене виснажує?', 'Якщо втома не минає тижнями, варто показатися лікарю. Втома буває і тілесною', 'Відновлення починається зі сну й меншого навантаження'],
+    practice: 'Баланс сил: що забирає і що дає' },
+  fear: { name: 'Страх помилки й оцінки', title: 'Краще ніяк, <em>ніж погано</em>',
+    text: 'Найважче почати, бо може вийти недостатньо добре. Поки справу не почато, ніхто її не оцінить. Тому відкладання захищає від оцінки. Ззовні це схоже на лінь, а всередині постійна напруга і «треба».',
+    ins: ['Висока планка часто виростає з дитячого «можна було краще»', 'Помітити думку «а раптом не вийде» — вже половина роботи'],
+    practice: 'Думка під лупою' },
+  sense: { name: 'Чужі цілі й втрата сенсу', title: 'Живу за <em>чужим списком</em>',
+    text: 'Багато справ робиться, бо «так треба». На чужі цілі психіка дає сил неохоче. Звідси апатія: немає відповіді на «навіщо», і рухатися важко. Часто так буває, коли щось у житті давно перестало бути вашим.',
+    ins: ['Корисно розділити: чого хочу я, а чого від мене чекають', 'Досягнення без радості часто означають, що мета була чужою'],
+    practice: 'Карта стійкості: стратегічна сесія з собою' },
+  unc: { name: 'Невизначеність і потреба в контролі', title: 'Тривога забирає сили <em>наперед</em>',
+    text: 'Думки про майбутнє крутяться постійно. Тривога намагається все передбачити, і на самі справи сил уже не лишається. Без гарантій рішення відкладається. Гарантій не буває, тому відкладається надовго.',
+    ins: ['Під тривогою зазвичай лежить глибша думка, до якої можна дійти', 'Новини й прокручування сценаріїв забирають більше сил, ніж здається'],
+    practice: 'Сходинки тривоги: що на дні' },
+  crit: { name: 'Внутрішній критик', title: 'Голос, який <em>завжди незадоволений</em>',
+    text: 'Ви сварите себе за лінь і через це робите ще менше. Критика не додає мотивації, вона виснажує й соромить. Відпочинок доводиться заслуговувати, а порівняння з іншими виходить не на вашу користь. Часто цей голос говорить словами, які ми чули в дитинстві.',
+    ins: ['Корисно помітити, чиїм голосом говорить критик', 'Спитайте себе: що сказала б про це людина, яка мене любить і добре знає?'],
+    practice: 'Думка під лупою' },
+  bound: { name: 'Чуже навантаження', title: 'На себе <em>не лишається</em>',
+    text: 'Ваші справи стоять у черзі після чужих. Сказати «ні» важко, тому береться більше, ніж можна витягнути. Своє відкладається і виглядає як прокрастинація. Сили просто пішли на інших. Поруч часто росте тиха злість, яку доводиться ковтати.',
+    ins: ['Відмовити важко, коли страшно стати «поганою людиною»', 'Злість підказує, де межу вже перейдено'],
+    practice: 'Де я зникаю: самоцінність у стосунках' }
+};
+const QS = [
+  ['res','Навіть після сну прокидаюся втомленою людиною'],
+  ['fear','Відкладаю справу, бо боюся зробити її недостатньо добре'],
+  ['sense','Багато з того, що роблю, роблю, бо «так треба»'],
+  ['unc','Думки про майбутнє не відпускають, навіть коли все гаразд'],
+  ['crit','Сварю себе за лінь, а потім роблю ще менше'],
+  ['bound','Мені важко сказати «ні», навіть коли сил немає'],
+  ['res','Сил вистачає лише на найнеобхідніше'],
+  ['fear','Почати мені важче, ніж зробити'],
+  ['sense','Досягнення майже не радують'],
+  ['unc','Мені треба все передбачити, інакше неспокійно'],
+  ['crit','Відпочинок відчувається як щось, що треба заслужити'],
+  ['bound','Мої справи стоять у черзі після чужих'],
+  ['res','Вихідні чи відпочинок майже не відновлюють'],
+  ['fear','Критика чи зауваження довго крутяться в голові'],
+  ['sense','Важко відповісти, чого хочу саме я'],
+  ['unc','Без гарантій мені важко ухвалити рішення'],
+  ['crit','Порівнюю себе з іншими не на свою користь'],
+  ['bound','Беру на себе більше, ніж можу витягнути'],
+  ['res','Тіло дає про себе знати: голова, спина, часті застуди, проблеми зі сном'],
+  ['fear','Якщо не вийде ідеально, то краще не братися зовсім'],
+  ['sense','Справи здаються безглуздими, хоча «все ніби є»'],
+  ['unc','Новини чи тривожні думки вибивають з рівноваги на весь день'],
+  ['crit','Здається, зі мною щось не так'],
+  ['bound','Злюся на людей, але мовчу, щоб не псувати стосунки']
+];
+
+const REFL = {
+  res: ['Що забирає у мене найбільше сил щотижня?', 'Коли я востаннє відпочивала чи відпочивав без почуття провини?'],
+  fear: ['Чия оцінка мене лякає найбільше?', 'Що найгірше станеться, якщо вийде «посередньо»?'],
+  sense: ['Що з мого списку справ я обрала чи обрав сама чи сам?', 'Від чого в мене колись горіли очі?'],
+  unc: ['Яку думку про майбутнє я прокручую найчастіше?', 'Що я точно можу контролювати цього тижня?'],
+  crit: ['Чиїм голосом говорить мій критик?', 'Коли я вперше почула чи почув ці слова?'],
+  bound: ['Кому мені найважче відмовити?', 'Чого я боюся, якщо скажу «ні»?']
+};
+const SCREEN = [
+  ['gad','Відчуття нервовості, тривоги або напруження'],
+  ['gad','Нездатність зупинити чи контролювати хвилювання'],
+  ['phq','Мало інтересу або задоволення від того, що робите'],
+  ['phq','Пригнічений настрій, відчуття безнадії']
+];
+const SYMPT = ['Тривога', 'Лінь, нічого не хочеться робити', 'Відкладаю справи', 'Апатія, байдужість', 'Постійна втома', 'Дратівливість', 'Проблеми зі сном'];
+const DUR = ['Кілька тижнів', 'Кілька місяців', 'Рік і більше', 'Скільки себе пам\'ятаю'];
+const OPEN = [
+  ['start','Коли це почалося? Що тоді відбувалося у вашому житті?'],
+  ['worse','У яких ситуаціях стає гірше, а коли легшає?'],
+  ['phrase','Яку фразу дорослих із дитинства ви чуєте в голові найчастіше?'],
+  ['tried','Що ви вже пробували, щоб із цим впоратися? Що допомагало хоч трохи?'],
+  ['want','Що має змінитися, щоб ви сказали: «Мені стало краще»?']
+];
+const S = { sym: [], dur: null, sev: null, ans: [], scr: [], sleep: null, doc: null, open: {} };
+const STEPS = ['intro'].concat(QS.map((_,i)=>'q'+i)).concat(SCREEN.map((_,i)=>'s'+i)).concat(['body','open']);
+let cur = 0;
+const Q = document.getElementById('quiz');
+function prog(){ document.getElementById('pf').style.width=(cur/STEPS.length*100)+'%'; document.getElementById('pt').textContent='Крок '+(cur+1)+' з '+STEPS.length; }
+function nav(ok){ return `<div class="btn-row">${cur>0?'<button class="btn-back" onclick="go(-1)">← Назад</button>':''}${ok?'<button class="btn-next" onclick="go(1)">Далі →</button>':''}</div>`; }
+function go(d){ cur+=d; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function chips(list, sel, fn, multi){ return '<div class="chips">'+list.map((o,i)=>`<div class="chip${(multi?sel.includes(i):sel===i)?' on':''}" onclick="${fn}(${i})">${o}</div>`).join('')+'</div>'; }
+function tSym(i){ const k=S.sym.indexOf(i); k<0?S.sym.push(i):S.sym.splice(k,1); render(); }
+function tDur(i){ S.dur=i; render(); }
+function tSev(i){ S.sev=i; render(); }
+function tSleep(i){ S.sleep=i; render(); }
+function tDoc(i){ S.doc=i; render(); }
+function render(){
+  prog(); const st=STEPS[cur];
+  if(st==='intro'){
+    Q.innerHTML=`<div class="card"><div class="sec">Що турбує</div>
+      <div class="lbl">Що з цього про вас зараз? Можна кілька.</div>${chips(SYMPT,S.sym,'tSym',true)}
+      <div class="lbl">Як давно це триває?</div>${chips(DUR,S.dur,'tDur')}
+      <div class="lbl">Наскільки це заважає жити, від 0 до 10?</div>${chips([...Array(11).keys()].map(String),S.sev,'tSev')}
+    </div>`+nav(S.sym.length&&S.dur!==null&&S.sev!==null);
+  } else if(st[0]==='q'){
+    const i=+st.slice(1);
+    Q.innerHTML=`<div class="card"><div class="sec">Що за цим стоїть · ${i+1} / ${QS.length}</div><div class="q-text">${QS[i][1]}</div>
+      <div class="options">${OPTS.map((o,k)=>`<div class="option${S.ans[i]===k?' selected':''}" onclick="S.ans[${i}]=${k};go(1)">${o}</div>`).join('')}</div></div>`+nav(false);
+  } else if(st[0]==='s'){
+    const i=+st.slice(1);
+    Q.innerHTML=`<div class="card"><div class="sec">Настрій за останні 2 тижні · ${i+1} / ${SCREEN.length}</div><div class="why">Як часто вас турбувало:</div><div class="q-text">${SCREEN[i][1]}</div>
+      <div class="options">${F4.map((o,k)=>`<div class="option${S.scr[i]===k?' selected':''}" onclick="S.scr[${i}]=${k};go(1)">${o}</div>`).join('')}</div></div>`+nav(false);
+  } else if(st==='body'){
+    Q.innerHTML=`<div class="card"><div class="sec">Тіло</div>
+      <div class="lbl">Скільки ви зазвичай спите?</div>${chips(['Менше 5 годин','5–6 годин','7–8 годин','Більше 9 годин'],S.sleep,'tSleep')}
+      <div class="lbl">Чи перевіряли ви здоров'я в лікаря за останній рік (аналізи, огляд)?</div>${chips(['Так','Ні','Не пам\'ятаю'],S.doc,'tDoc')}
+    </div>`+nav(S.sleep!==null&&S.doc!==null);
+  } else {
+    Q.innerHTML=`<div class="card"><div class="sec">Ваша історія</div><div class="why">Пишіть як є, кількома словами або розгорнуто. Можна щось пропустити.</div>
+      ${OPEN.map(([k,t])=>`<div class="lbl">${t}</div><textarea oninput="S.open['${k}']=this.value">${S.open[k]||''}</textarea>`).join('')}
+    </div><div class="btn-row"><button class="btn-back" onclick="go(-1)">← Назад</button><button class="btn-next" onclick="show()">Отримати результат →</button></div>`;
+  }
+}
+let REPORT='';
+function show(){
+  const sc={}; Object.keys(CAUSES).forEach(k=>sc[k]=0); QS.forEach(([c],i)=>sc[c]+=S.ans[i]);
+  const order=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
+  const gad=S.scr[0]+S.scr[1], phq=S.scr[2]+S.scr[3];
+  const top=[order[0]]; if(sc[order[1]]>=6 && sc[order[0]]-sc[order[1]]<=2) top.push(order[1]);
+  const many=order.filter(k=>sc[k]>=8).length;
+  // гіпотези для психолога
+  const H=[];
+  if(phq>=3) H.push('PHQ-2 = '+phq+' (поріг 3): ймовірна депресивна симптоматика, варто провести PHQ-9.');
+  if(gad>=3) H.push('GAD-2 = '+gad+' (поріг 3): ймовірна виражена тривога, варто провести GAD-7.');
+  if(sc.res>=8 && (S.sleep===0||S.sleep===1)) H.push('Виснаження на тлі хронічного недосипу: спершу сон і режим.');
+  if(sc.res>=8 && S.doc!==0) H.push('Високе виснаження, а медичної перевірки не було: рекомендувати огляд лікаря, щоб виключити тілесні причини втоми.');
+  if(sc.fear>=8 && sc.crit>=8) H.push('Страх оцінки + внутрішній критик: перфекціонізм, сором, умовна самоцінність. Перевірити схеми «невідповідність», «жорсткі стандарти».');
+  if(sc.sense>=8) H.push('Втрата сенсу й чужі цілі: прояснення цінностей; якщо разом із PHQ-2 ≥ 3 — диференціювати з депресією.');
+  if(sc.unc>=8) H.push('Непереносимість невизначеності: тривожне прокручування, потреба в контролі. Підходить робота з тривожними думками («стрілка вниз»).');
+  if(sc.bound>=8) H.push('Угодовство, проблеми з межами, пригнічена злість. Перевірити схему «підкорення» / «самопожертва».');
+  if(S.dur===3) H.push('«Скільки себе пам\'ятаю»: імовірно, глибинні переконання з дитинства; короткими практиками не обійтися, потрібна терапія.');
+  if(many>=3) H.push('Високі показники в '+many+' сферах одночасно: комплексний запит.');
+  if(!H.length) H.push('Виражених маркерів немає. Уточнити запит на першій зустрічі.');
+  const lvl=v=>v>=8?'високо':v>=5?'помірно':'низько';
+  REPORT = 'ГЛИБИННА ДІАГНОСТИКА · тривога, лінь, апатія\n\n'
+   +'Що турбує: '+S.sym.map(i=>SYMPT[i]).join(', ')+'\n'
+   +'Як давно: '+DUR[S.dur]+'\nНаскільки заважає: '+S.sev+'/10\n\n'
+   +'ДЖЕРЕЛА (0–12):\n'+order.map(k=>'· '+CAUSES[k].name+': '+sc[k]+' ('+lvl(sc[k])+')').join('\n')+'\n\n'
+   +'«Майже завжди»:\n'+(QS.map((q,i)=>S.ans[i]===3?'· '+q[1]:null).filter(Boolean).join('\n')||'· немає')+'\n\n'
+   +'СКРИНІНГ (2 тижні): GAD-2 = '+gad+'/6, PHQ-2 = '+phq+'/6\n'
+   +'Сон: '+['менше 5 год','5–6 год','7–8 год','більше 9 год'][S.sleep]+'. Перевірка в лікаря за рік: '+['так','ні','не пам\'ятає'][S.doc]+'\n\n'
+   +'ВІДКРИТІ ВІДПОВІДІ:\n'+OPEN.map(([k,t])=>t+'\n— '+((S.open[k]||'').trim()||'(без відповіді)')).join('\n\n')+'\n\n'
+   +'ГІПОТЕЗИ ДЛЯ ПСИХОЛОГА (не діагноз):\n'+H.map(h=>'· '+h).join('\n');
+  Q.innerHTML=''; document.getElementById('pf').style.width='100%'; document.getElementById('pt').textContent='Результат';
+  const r=document.getElementById('result'); r.classList.add('active');
+  const cards = sc[order[0]]<5 ? `<div class="result-card"><div class="result-type">Результат</div><div class="result-title">Явного джерела <em>не видно</em></div><div class="result-text">Жодне з шести джерел не звучить сильно. Якщо стан усе одно заважає жити, причина може бути глибшою чи дуже особистою. Таке краще розбирати в розмові.</div></div>`
+   : top.map((k,i)=>{const c=CAUSES[k]; return `<div class="result-card"><div class="result-type">${i===0?'Головне джерело':'Поруч іде'} · ${c.name}</div><div class="result-title">${c.title}</div><div class="result-text">${c.text}</div>
+      <div class="result-type" style="margin-top:6px">Питання для себе</div><div class="result-insights">${REFL[k].map(x=>`<div class="insight">${x}</div>`).join('')}</div></div>`;}).join('');
+  const deep = (S.dur>=2 || many>=2 || phq>=3 || gad>=3) ? `<div class="result-card" style="background:var(--white)"><div class="result-text" style="margin:0">${S.dur>=2?'Це триває давно. ':''}${many>=2?'Кілька джерел звучать сильно одночасно. ':''}${(phq>=3||gad>=3)?'Настрій або тривога за останні два тижні помітно вищі за норму. ':''}У такому випадку самостійні практики допомагають тримати рівновагу, але причину краще розбирати з психологом. На першій зустрічі ми подивимося на ці відповіді разом.</div></div>` : '';
+  const bars=order.map(k=>`<div class="bar-row"><b>${CAUSES[k].name}</b><div class="bar-bg"><div class="bar-fill" data-w="${Math.round(sc[k]/12*100)}" style="width:0%"></div></div></div>`).join('');
+  r.innerHTML = cards + deep + `<div class="score-visual"><div class="why">Як розподілилися ваші відповіді</div><div class="bars">${bars}</div></div>
+   <div class="result-cta"><div class="result-cta-text">Щоб я могла підготуватися до консультації, надішліть мені ваші відповіді. Натисніть кнопку: текст скопіюється, відкриється Telegram, вставте його в повідомлення.</div>
+   <pre class="rep">${REPORT.replace(/</g,'&lt;')}</pre>
+   <button class="btn-tg" style="width:100%;border:none;cursor:pointer" onclick="copyOpen()">Скопіювати й відкрити Telegram</button>
+   <span class="btn-retry" onclick="location.reload()">Пройти ще раз</span></div>`;
+  setTimeout(()=>document.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%'),100);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function copyOpen(){
+  const done=()=>{ alert('Відповіді скопійовано. Вставте їх у повідомлення Альоні.'); location.href=TG; };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(REPORT).then(done,()=>fb(done)); else fb(done);
+}
+function fb(cb){ const ta=document.createElement('textarea'); ta.value=REPORT; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); cb(); }
+render();
+</script>
+<div style="max-width:640px;margin:32px auto;padding:0 20px 40px;font-family:Manrope,sans-serif;font-size:12.5px;line-height:1.6;color:#9A8A84;text-align:center">Опитувальник не є діагнозом і не замінює консультацію. GAD-2 і PHQ-2 — короткі скринінгові шкали, не діагноз. Якщо зараз так тяжко, що страшно за себе чи за когось поруч, телефонуй 112. Це про безпеку тут і зараз, а не про запис до мене.</div>
+</body>
+</html>
