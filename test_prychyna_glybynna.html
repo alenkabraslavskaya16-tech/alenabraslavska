@@ -230,8 +230,8 @@ function show(){
   const many=order.filter(k=>sc[k]>=8).length;
   // гіпотези для психолога
   const H=[];
-  if(phq>=3) H.push('PHQ-2 = '+phq+' (поріг 3): ймовірна депресивна симптоматика, варто провести PHQ-9.');
-  if(gad>=3) H.push('GAD-2 = '+gad+' (поріг 3): ймовірна виражена тривога, варто провести GAD-7.');
+  if(phq>=3) H.push('PHQ-2 = '+phq+' (поріг 3) → провести PHQ-9.');
+  if(gad>=3) H.push('GAD-2 = '+gad+' (поріг 3) → провести GAD-7.');
   if(sc.res>=8 && (S.sleep===0||S.sleep===1)) H.push('Виснаження на тлі хронічного недосипу: спершу сон і режим.');
   if(sc.res>=8 && S.doc!==0) H.push('Високе виснаження, а медичної перевірки не було: рекомендувати огляд лікаря, щоб виключити тілесні причини втоми.');
   if(sc.fear>=8 && sc.crit>=8) H.push('Страх оцінки + внутрішній критик: перфекціонізм, сором, умовна самоцінність. Перевірити схеми «невідповідність», «жорсткі стандарти».');
@@ -250,7 +250,7 @@ function show(){
    +'СКРИНІНГ (2 тижні): GAD-2 = '+gad+'/6, PHQ-2 = '+phq+'/6\n'
    +'Сон: '+['менше 5 год','5–6 год','7–8 год','більше 9 год'][S.sleep]+'. Перевірка в лікаря за рік: '+['так','ні','не пам\'ятає'][S.doc]+'\n\n'
    +'ВІДКРИТІ ВІДПОВІДІ:\n'+OPEN.map(([k,t])=>t+'\n— '+((S.open[k]||'').trim()||'(без відповіді)')).join('\n\n')+'\n\n'
-   +'ГІПОТЕЗИ ДЛЯ ПСИХОЛОГА (не діагноз):\n'+H.map(h=>'· '+h).join('\n');
+   +'НОТАТКИ ДЛЯ ПСИХОЛОГА (не діагноз):\n'+H.map(h=>'· '+h).join('\n');
   Q.innerHTML=''; document.getElementById('pf').style.width='100%'; document.getElementById('pt').textContent='Результат';
   const r=document.getElementById('result'); r.classList.add('active');
   const cards = sc[order[0]]<5 ? `<div class="result-card"><div class="result-type">Результат</div><div class="result-title">Явного джерела <em>не видно</em></div><div class="result-text">Жодне з шести джерел не звучить сильно. Якщо стан усе одно заважає жити, причина може бути глибшою чи дуже особистою. Таке краще розбирати в розмові.</div></div>`
@@ -260,7 +260,6 @@ function show(){
   const bars=order.map(k=>`<div class="bar-row"><b>${CAUSES[k].name}</b><div class="bar-bg"><div class="bar-fill" data-w="${Math.round(sc[k]/12*100)}" style="width:0%"></div></div></div>`).join('');
   r.innerHTML = cards + deep + `<div class="score-visual"><div class="why">Як розподілилися ваші відповіді</div><div class="bars">${bars}</div></div>
    <div class="result-cta"><div class="result-cta-text">Щоб я могла підготуватися до консультації, надішліть мені ваші відповіді. Натисніть кнопку: текст скопіюється, відкриється Telegram, вставте його в повідомлення.</div>
-   <pre class="rep">${REPORT.replace(/</g,'&lt;')}</pre>
    <button class="btn-tg" style="width:100%;border:none;cursor:pointer" onclick="copyOpen()">Скопіювати й відкрити Telegram</button>
    <span class="btn-retry" onclick="location.reload()">Пройти ще раз</span></div>`;
   setTimeout(()=>document.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%'),100);
