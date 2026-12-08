@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест «Характер» — AB Psychology</title>
+<meta name="claude:search" content="Інтерактивний тест для самодослідження українською мовою про характер. Людина відповідає на 16 тверджень про свої реакції в напрузі й обирає, що найбільше дратує в інших. Результат показує головну стратегію (опора, захист, ціна) і потреби за роздратуванням. Тепла бежева гамма, мобільний формат.">
+<style>
+  :root{--bg:#f4eee4;--card:#fbf8f3;--ink:#342a22;--sub:#6b5a4b;--acc:#8c7056;--line:#e3d8c8;--sel:#e9dccb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+  .brand{font-size:12px;letter-spacing:.14em;color:var(--acc);font-weight:600}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:34px;line-height:1.15;margin:10px 0 14px}
+  h2{font-family:Georgia,serif;font-weight:500;font-size:25px;margin:0 0 8px}
+  h3{font-size:18px;margin:22px 0 6px}
+  p{margin:0 0 12px}
+  .muted{color:var(--sub);font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+  .q{padding:16px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:0}
+  .q b{display:block;font-weight:600;margin-bottom:4px}
+  .ex{color:var(--sub);font-size:14.5px;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .opts label,.chk label{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 4px;font-size:13px;cursor:pointer;background:#fff;min-height:44px}
+  .opts input,.chk input{display:none}
+  .opts input:checked+span,.chk input:checked+span{font-weight:600}
+  .opts label:has(input:checked),.chk label:has(input:checked){background:var(--sel);border-color:var(--acc)}
+  .chk{display:grid;gap:8px}
+  .chk label{justify-content:flex-start;text-align:left;padding:12px 14px;font-size:15.5px}
+  button{width:100%;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:17px;padding:16px;margin-top:18px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .err{color:#a0402a;font-size:14.5px;margin-top:10px;display:none}
+  .step{display:none}.step.on{display:block}
+  .bar{height:4px;background:var(--line);border-radius:4px;margin:6px 0 4px}
+  .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;width:0;transition:width .3s}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--acc);font-weight:600;margin-bottom:4px}
+  .meter{display:flex;align-items:center;gap:10px;font-size:14.5px;margin:6px 0}
+  .meter span:first-child{width:150px;flex:none}
+  .meter .t{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+  .meter .t i{display:block;height:100%;background:var(--acc)}
+  a.link{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--acc);border-radius:12px;padding:15px;margin-top:10px}
+  a.link.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .safe{font-size:14px;color:var(--sub);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ВСТУП -->
+  <section class="step on" id="s0">
+    <div class="brand">AB PSYCHOLOGY</div>
+    <h1>Характер: опора чи захист</h1>
+    <p>Кожна риса характеру колись з'явилася з причини. Щось із цього досі тримає вас, а щось захищає від болю, якого вже немає.</p>
+    <p>У тесті дві частини. Перша — про ваш автопілот: як ви реагуєте, коли напружено. Друга — про те, що найбільше чіпляє вас в інших людях.</p>
+    <p class="muted">Приблизно 7 хвилин. Відповідайте так, як буває насправді, а не як хотілося б. Тест для самодослідження, це не діагноз.</p>
+    <button onclick="go(1)">Почати</button>
+  </section>
+
+  <!-- БЛОК 1 -->
+  <section class="step" id="s1">
+    <div class="brand">ЧАСТИНА 1 З 2</div>
+    <div class="bar"><i id="pb"></i></div>
+    <h2>Мій автопілот</h2>
+    <p class="muted">Наскільки це про вас?</p>
+    <div class="card" id="qs"></div>
+    <div class="err" id="e1">Дайте відповідь на всі твердження, щоб побачити точний результат.</div>
+    <button onclick="toBlock2()">Далі</button>
+  </section>
+
+  <!-- БЛОК 2 -->
+  <section class="step" id="s2">
+    <div class="brand">ЧАСТИНА 2 З 2</div>
+    <h2>Що мене чіпляє в людях</h2>
+    <p>Подумайте і про близьку людину, і про людей загалом: колег, родичів, незнайомців.</p>
+    <p class="muted">Оберіть до трьох пунктів, які викликають найсильніше роздратування.</p>
+    <div class="card"><div class="chk" id="irr"></div></div>
+    <div class="err" id="e2">Оберіть хоча б один пункт.</div>
+    <button onclick="result()">Показати результат</button>
+  </section>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section class="step" id="s3">
+    <div class="brand">ВАШ РЕЗУЛЬТАТ</div>
+    <div id="res"></div>
+
+    <div class="card">
+      <h2>Що далі</h2>
+      <p>У Telegram-каналі «Сам собі психолог» я пишу про характер: як досліджувати себе, звідки беруться наші реакції і як краще розуміти людей поруч.</p>
+      <a class="link" href="https://t.me/sam_sobi_psycholo_g_ab" target="_blank">Читати статті в каналі</a>
+      <p class="muted" style="margin-top:16px">Практики для роботи зі своїм автопілотом — у закритому каналі «Живий кабінет».</p>
+      <a class="link alt" href="https://t.me/AB_Psychology_bot" target="_blank">Про «Живий кабінет»</a>
+      <p class="muted" style="margin-top:16px">Особиста консультація чи терапія пар:</p>
+      <a class="link alt" href="https://t.me/Psikholog_Braslavskaya" target="_blank">Написати Альоні</a>
+    </div>
+    <button class="ghost" onclick="location.reload()">Пройти ще раз</button>
+  </section>
+
+  <div class="safe">Цей тест допомагає краще побачити себе і не замінює консультацію спеціаліста.</div>
+</div>
+
+<script>
+const OPTS=["Зовсім не про мене","Інколи","Часто","Це точно я"];
+const STYLES={
+ A:{name:"Злагода",
+   strong:"Ви тонко відчуваєте інших, вмієте підтримати й згладити гострі кути. Поруч із вами людям тепло.",
+   guard:"Коли напружено, ви підлаштовуєтеся. Десь глибоко живе думка: якщо я буду зручною людиною, мене не відштовхнуть.",
+   cost:"Власні бажання стають тихими, а образа накопичується непомітно. У парі інша людина може навіть не знати, що вам щось не підходить.",
+   ask:"Чого я хочу зараз, якщо не враховувати, що подумають інші?"},
+ B:{name:"Дистанція",
+   strong:"Ви самостійні, тримаєтеся спокійно в кризі й умієте розраховувати на себе.",
+   guard:"Коли боляче, ви закриваєтеся і справляєтеся самі. Колись це було безпечніше, ніж чекати підтримки.",
+   cost:"Близькі можуть відчувати холод або непотрібність. А ви лишаєтеся сам на сам із тим, що можна було б розділити.",
+   ask:"Що станеться, якщо я покажу, що мені зараз важко?"},
+ C:{name:"Контроль",
+   strong:"Ви надійні, відповідальні й бачите, що може піти не так, раніше за інших.",
+   guard:"Коли тривожно, ви берете все під контроль. Порядок дає відчуття, що нічого поганого не станеться.",
+   cost:"Постійна напруга і внутрішній критик, який не вимикається. Людям поруч може бути тісно або здаватися, що вони все роблять не так.",
+   ask:"Що я дозволю собі відпустити, якщо повірю, що впораюся з наслідками?"},
+ D:{name:"Тривога за зв'язок",
+   strong:"Ви глибоко прив'язуєтеся, вмієте любити й багато вкладаєте в стосунки.",
+   guard:"Коли людина віддаляється, ви наближаєтеся ще сильніше: пишете, питаєте, шукаєте підтвердження, що все гаразд.",
+   cost:"Багато сил іде на те, щоб утримати зв'язок. А людина, яка закривається, від тиску часто віддаляється ще більше.",
+   ask:"Що допомагає мені заспокоїтися, коли відповіді поки немає?"}
+};
+const Q=[
+ ["A","Мені легше погодитися, ніж сказати, що я хочу інакше.","Йдете туди, куди хоче інша людина, хоча самі хотіли деінде."],
+ ["B","Коли мені погано, я закриваюся і розбираюся сам на сам.","На питання «що сталося?» відповідаєте «все нормально»."],
+ ["C","Мені здається: якщо не проконтролюю, щось піде не так.","Перевіряєте за іншими справу, яку вони вже зробили."],
+ ["D","Коли близька людина довго не відповідає, я починаю хвилюватися.","Перевіряєте, чи була вона онлайн, і вигадуєте причини мовчання."],
+ ["A","Я помічаю настрій інших раніше, ніж свій.","Заходите в кімнату й одразу відчуваєте, хто напружений."],
+ ["B","Просити про допомогу мені незручно.","Краще зробите самі, навіть коли поруч є кому допомогти."],
+ ["C","Я помічаю чужі помилки, і мені важко промовчати.","Переробляєте, як хтось склав речі чи завантажив посудомийку."],
+ ["D","Мені важливо часто чути, що мене люблять і цінують.","Питаєте «у нас усе добре?», хоча видимих причин для тривоги немає."],
+ ["A","Відмовити комусь для мене дуже важко.","Погоджуєтеся на чуже прохання, хоча часу на нього немає."],
+ ["B","Довгі емоційні розмови мене виснажують.","Коли близька людина хоче «поговорити про нас», хочеться вийти з кімнати."],
+ ["C","Відпочивати, поки справи не зроблені, мені складно.","Сідаєте з книжкою, але думки про незакінчене не дають читати."],
+ ["D","Коли людина віддаляється, я наближаюся ще сильніше.","Що довше інша людина мовчить, то більше ви пишете й питаєте."],
+ ["A","Коли хтось незадоволений мною, я довго не можу заспокоїтися.","Ввечері прокручуєте розмову і шукаєте, що зробили не так."],
+ ["B","Мені потрібно багато особистого простору, навіть із близькими.","Після вихідних разом дуже хочеться побути на самоті."],
+ ["C","До себе я ставлюся суворіше, ніж до інших.","За дрібну помилку подумки кажете собі «як можна було»."],
+ ["D","Навіть коли все гаразд, я боюся, що мене залишать.","У спокійний період чекаєте, коли щось зламається."]
+];
+const IRR=[
+ ["Коли людина легко відмовляє і не почувається винною","Можливо, вам самим важко відмовляти. За роздратуванням — потреба в праві на свої межі."],
+ ["Коли хтось відпочиває, поки ви працюєте","Можливо, відпочинок у вас треба «заслужити». За роздратуванням — потреба в праві відпочивати просто так."],
+ ["Коли людина мовчить і не каже, що не так","Для вас важлива ясність. Тиша може відчуватися як загроза зв'язку. За роздратуванням — потреба в безпеці в близькості."],
+ ["Коли тиснуть і вимагають відповіді тут і зараз","Вам важливі власний темп і простір. За роздратуванням — потреба в свободі."],
+ ["Безлад, недбалість, запізнення","Порядок дає вам відчуття, що все під контролем. За роздратуванням — потреба в передбачуваності."],
+ ["Коли хтось хвалиться і привертає до себе увагу","Можливо, вам самим колись не дозволяли бути помітними. За роздратуванням — потреба у визнанні."],
+ ["Коли людина просить допомоги, а сама нічого не робить","Можливо, вам рано довелося стати самостійними. За роздратуванням — потреба в підтримці, якої колись бракувало."],
+ ["Надмірна емоційність, драма","Можливо, ваші почуття колись були «незручними» для інших. За роздратуванням — потреба в праві відчувати."],
+ ["Холодність і стриманість","Вам важливі тепло й відгук. За роздратуванням — потреба в емоційному контакті."],
+ ["Коли контролюють і перевіряють","Вам важливо, щоб вам довіряли. За роздратуванням — потреба в довірі й самостійності."],
+ ["Коли перебивають і не дослуховують","Вам важливо, щоб ваші слова мали вагу. За роздратуванням — потреба бути почутими."],
+ ["Коли людина постійно скаржиться, але нічого не змінює","Можливо, ви собі не дозволяєте слабкості й скарг. За роздратуванням — потреба в праві на втому і слабкість."]
+];
+
+const qs=document.getElementById('qs');
+Q.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<b>${i+1}. ${q[1]}</b><div class="ex">Наприклад: ${q[2]}</div><div class="opts">`+
+   OPTS.map((o,v)=>`<label><input type="radio" name="q${i}" value="${v}" onchange="prog()"><span>${o}</span></label>`).join('')+`</div>`;
+  qs.appendChild(d);
+});
+const irr=document.getElementById('irr');
+IRR.forEach((r,i)=>{
+  const l=document.createElement('label');
+  l.innerHTML=`<input type="checkbox" value="${i}" onchange="lim(this)"><span>${r[0]}</span>`;
+  irr.appendChild(l);
+});
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));document.getElementById('s'+n).classList.add('on');window.scrollTo(0,0)}
+function prog(){const n=document.querySelectorAll('#qs input:checked').length;document.getElementById('pb').style.width=(n/Q.length*100)+'%'}
+function lim(el){const c=document.querySelectorAll('#irr input:checked');if(c.length>3)el.checked=false}
+function toBlock2(){
+  if(document.querySelectorAll('#qs input:checked').length<Q.length){document.getElementById('e1').style.display='block';return}
+  go(2)
+}
+function result(){
+  const sel=[...document.querySelectorAll('#irr input:checked')].map(x=>+x.value);
+  if(!sel.length){document.getElementById('e2').style.display='block';return}
+  const sc={A:0,B:0,C:0,D:0};
+  Q.forEach((q,i)=>{sc[q[0]]+=+document.querySelector(`input[name=q${i}]:checked`).value});
+  const max=Math.max(...Object.values(sc));
+  const top=Object.keys(sc).filter(k=>sc[k]===max&&max>0);
+  let h=`<h1>${top.length>1?'У вас поєднуються кілька стратегій':'Ваша головна стратегія: '+STYLES[top[0]].name}</h1>`;
+  h+=`<div class="card"><p class="muted">Кожна людина користується всіма чотирма стратегіями. Різниця в тому, яка вмикається першою.</p>`+
+    Object.keys(sc).map(k=>`<div class="meter"><span>${STYLES[k].name}</span><div class="t"><i style="width:${sc[k]/12*100}%"></i></div></div>`).join('')+`</div>`;
+  if(max===0){h+=`<div class="card"><p>Жодне твердження не відгукнулося. Можливо, варто повернутися до тесту в момент, коли буде напружено: автопілот найкраще видно саме тоді.</p></div>`}
+  top.forEach(k=>{const s=STYLES[k];
+    h+=`<div class="card"><span class="tag">${s.name.toUpperCase()}</span>
+    <h3>Опора</h3><p>${s.strong}</p>
+    <h3>Захист</h3><p>${s.guard}</p>
+    <h3>Ціна</h3><p>${s.cost}</p>
+    <h3>Питання до себе</h3><p><i>${s.ask}</i></p></div>`});
+  h+=`<div class="card"><h2>Що вас чіпляє</h2><p class="muted">Найсильніше роздратування в інших часто показує те, що ми собі не дозволяємо, або те, чого нам самим бракує.</p>`+
+    sel.map(i=>`<h3>${IRR[i][0]}</h3><p>${IRR[i][1]}</p>`).join('')+
+    `<p class="muted" style="margin-top:14px">Спробуйте помітити наступного разу, коли це станеться: що саме ви відчуваєте в цю мить і про що це вам нагадує.</p></div>`;
+  document.getElementById('res').innerHTML=h;go(3)
+}
+</script>
+</body>
+</html>
