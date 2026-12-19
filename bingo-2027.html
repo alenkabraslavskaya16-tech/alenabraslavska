@@ -27,8 +27,8 @@ button{font:inherit;border:none;border-radius:100px;padding:13px 22px;cursor:poi
 .hint b{color:var(--soft);font-weight:600}
 .cellform{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .cellform .s{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--acc);border-radius:6px;overflow:hidden}
-.cell{border:1px solid var(--line);min-height:130px;padding:10px;background:#fff;cursor:pointer;position:relative;user-select:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--acc);border-radius:6px;overflow:hidden}
+.cell{border:1px solid var(--line);min-height:130px;padding:10px;min-width:0;overflow-wrap:anywhere;hyphens:auto;background:#fff;cursor:pointer;position:relative;user-select:none}
 .cell .s{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
 .cell .w{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.2;margin-top:6px}
 .cell .mk{position:absolute;right:8px;bottom:6px;font-size:22px;color:var(--acc)}
