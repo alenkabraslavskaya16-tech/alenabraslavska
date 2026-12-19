@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Бінго стійкості 2027 — конструктор · AB Psychology</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7EFE9;--card:#FFFBF8;--ink:#4A2E28;--acc:#7A3B2E;--soft:#B0705A;--line:#E3CFC4;--mute:#9A7E74}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+.eye{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.05;color:var(--acc);margin:8px 0}
+h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;color:var(--acc);margin:6px 0 10px}
+.it{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.steps{display:flex;gap:6px;margin:18px 0}.steps div{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps div.on{background:var(--acc)}
+label.q{display:block;font-weight:500;margin:14px 0 6px}
+textarea,input[type=text],select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.grp{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:22px}
+.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button{font:inherit;border:none;border-radius:100px;padding:13px 22px;cursor:pointer}
+.pri{background:var(--acc);color:#fff;flex:1}.sec{background:transparent;border:1.5px solid var(--acc);color:var(--acc)}
+.hint{font-size:13px;color:var(--mute);background:#F3E6DE;border-radius:10px;padding:8px 10px;margin-top:6px}
+.hint b{color:var(--soft);font-weight:600}
+.cellform{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.cellform .s{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--acc);border-radius:6px;overflow:hidden}
+.cell{border:1px solid var(--line);min-height:130px;padding:10px;background:#fff;cursor:pointer;position:relative;user-select:none}
+.cell .s{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft)}
+.cell .w{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.2;margin-top:6px}
+.cell .mk{position:absolute;right:8px;bottom:6px;font-size:22px;color:var(--acc)}
+.cell.done{background:#EBD3C7}.cell.let{background:#F1ECE8}.cell.let .w{color:var(--mute)}
+.cell.focus{outline:2px solid var(--soft);outline-offset:-3px}
+.prom{border:1.5px solid var(--acc);border-radius:6px;padding:10px 14px;margin-bottom:10px;background:#fff}
+.prom small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.prom div{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:10px 0}
+.bingo{display:none;background:var(--acc);color:#fff;border-radius:12px;padding:12px 16px;margin-top:12px;text-align:center}
+.week{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.week input{margin-top:5px;width:18px;height:18px;accent-color:var(--acc)}
+.week b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.week.ok span{text-decoration:line-through;color:var(--mute)}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin-top:30px}
+.hide{display:none}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:none;padding:0}.cell{min-height:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eye">Живий кабінет · Опора 2027</div>
+  <h1>Бінго стійкості</h1>
+  <div class="it">20 питань → ваша карта на 12 тижнів → кроки по тижнях</div>
+  <div class="steps noprint"><div id="st1"></div><div id="st2"></div><div id="st3"></div></div>
+
+  <!-- 1. Питання -->
+  <section id="s1">
+    <div class="card">
+      <p>Відповідайте письмово, першим, що спаде на думку. Можна коротко, можна щось пропустити. Усе зберігається лише у вашому браузері: ніхто, крім вас, цих відповідей не бачить.</p>
+      <div id="qs"></div>
+    </div>
+    <div class="row noprint"><button class="pri" onclick="go(2)">Далі: складаю карту →</button></div>
+  </section>
+
+  <!-- 2. Карта -->
+  <section id="s2" class="hide">
+    <div class="card">
+      <h2>Складаємо карту</h2>
+      <p>Дев'ять клітинок — дев'ять сфер життя. У кожну одне невелике бажання на 12 тижнів: таке, щоб було зрозуміло, коли воно здійснилося. Під кожною сферою — ваші відповіді, які можуть підказати.</p>
+      <label class="q">Обіцянка собі на цей цикл</label>
+      <input type="text" id="promise" placeholder="Наприклад: я відпочиваю до того, як виснажуюсь">
+      <div class="hint" id="h_promise"></div>
+      <label class="q">Сфера фокусу: з неї почнемо</label>
+      <select id="focus"></select>
+      <div class="hint" id="h_focus"></div>
+      <div id="cells"></div>
+      <p class="hint" style="margin-top:16px">Перевірте кожне бажання: чи хотіла б я цього, чи хотів би я цього, якби ніхто ніколи не дізнався? Якщо ні, можливо, це чуже «треба».</p>
+    </div>
+    <div class="row noprint"><button class="sec" onclick="go(1)">← Питання</button><button class="pri" onclick="go(3)">Показати мою карту →</button></div>
+  </section>
+
+  <!-- 3. Результат -->
+  <section id="s3" class="hide">
+    <div class="card">
+      <h2>Моя карта</h2>
+      <div class="prom"><small>Обіцянка собі</small><div id="r_promise"></div></div>
+      <div class="grid" id="r_grid"></div>
+      <div class="legend"><span>Натисніть на клітинку:</span><span>✓ здійснилося</span><span>→ рухаюсь</span><span>○ відпускаю</span></div>
+      <div class="bingo" id="bingo">Бінго! Лінія зібрана. Відсвяткуйте чимось із ваших опор.</div>
+    </div>
+    <div class="card">
+      <h2>12 тижнів по кроках</h2>
+      <p class="it" style="font-size:17px">Одне нове бажання на тиждень, починаючи зі сфери фокусу. Перевірки бінго — раз на два тижні.</p>
+      <div id="r_weeks"></div>
+    </div>
+    <div class="card">
+      <h2>Мої опори</h2>
+      <p id="r_opory"></p>
+      <h2>Що залишаю у 2026-му</h2>
+      <p id="r_leave"></p>
+    </div>
+    <div class="row noprint">
+      <button class="sec" onclick="go(2)">← Змінити карту</button>
+      <button class="pri" onclick="window.print()">Зберегти PDF / роздрукувати</button>
+    </div>
+    <div class="row noprint"><button class="sec" style="flex:1" onclick="resetAll()">Почати новий цикл</button></div>
+  </section>
+
+  <div class="foot">Створено психологинею Альоною Браславською · AB Psychology<br>Місія — щоб кожна людина навчилася розуміти себе та інших і стала трохи сама собі психологом.</div>
+</div>
+<script>
+const K='bingo2027_v1';
+const SP=[
+ {id:'energy',n:'Енергія і стан',from:[5,16]},
+ {id:'body',n:'Сон і тіло',from:[5,16]},
+ {id:'thoughts',n:'Думки',from:[11,18]},
+ {id:'emo',n:'Емоції',from:[2,8]},
+ {id:'partner',n:'Партнерство',from:[7,17]},
+ {id:'close',n:'Близькі',from:[4,7,17]},
+ {id:'work',n:'Робота і реалізація',from:[12,9]},
+ {id:'money',n:'Гроші й безпека',from:[12,18]},
+ {id:'joy',n:'Живість',from:[1,3]}
+];
+const Q=[
+ ['Що було',[
+ 'Коли цього року мені було по-справжньому добре? Що саме робило ці моменти такими?',
+ 'Яке почуття супроводжувало мене найчастіше?',
+ 'Що я цього року зробила чи зробив уперше?',
+ 'Кому я хочу подякувати за цей рік, і чи знає про це ця людина?',
+ 'Що забирало в мене найбільше сил?',
+ 'Від чого вдалося відмовитися без жалю?',
+ 'Яка важлива розмова так і лишилася несказаною?',
+ 'У чому я цього року діяла чи діяв усупереч собі?',
+ 'Що мене здивувало в собі?',
+ 'Що з цього року хочу забрати з собою в наступний?']],
+ ['Що далі',[
+ 'Яка думка про себе звучала в голові найчастіше?',
+ 'Що я відкладаю вже не перший рік?',
+ 'Яке «треба» вже час відпустити?',
+ 'Що в моєму житті вже добре і має залишитися?',
+ 'Яка сфера життя отримала найменше уваги?',
+ 'Що допомагало відновитися після важких днів?',
+ 'Кого або що я хочу мати поруч наступного року?',
+ 'Чого я боюся в наступному році? Що з цього залежить від мене?',
+ 'Якою фразою я хочу описати 2027-й наприкінці?',
+ 'Який перший маленький крок можна зробити вже цього тижня?']]
+];
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+S.a=S.a||{};S.w=S.w||{};S.st=S.st||{};S.wk=S.wk||{};S.step=S.step||1;
+const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderQs(){let n=0,h='';Q.forEach(([g,qs])=>{h+=`<div class="grp">${g}</div>`;qs.forEach(q=>{n++;h+=`<label class="q">${n}. ${q}</label><textarea data-q="${n}">${esc(S.a[n])}</textarea>`})});
+ const el=document.getElementById('qs');el.innerHTML=h;el.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.a[t.dataset.q]=t.value;save()})}
+function hint(nums){const parts=nums.filter(n=>(S.a[n]||'').trim()).map(n=>`<b>${n}.</b> ${esc(S.a[n].trim())}`);return parts.length?'Ваші відповіді: '+parts.join(' · '):''}
+function renderBuild(){
+ const p=document.getElementById('promise');p.value=S.promise||'';p.oninput=()=>{S.promise=p.value;save()};
+ document.getElementById('h_promise').innerHTML=(S.a[19]||'').trim()?'Відповідь 19: '+esc(S.a[19]):'Підказка: відповідь на питання 19.';
+ const f=document.getElementById('focus');f.innerHTML=SP.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');f.value=S.focus||'energy';
+ f.onchange=()=>{S.focus=f.value;save()};S.focus=f.value;
+ document.getElementById('h_focus').innerHTML=(S.a[15]||'').trim()?'Відповідь 15: '+esc(S.a[15]):'Підказка: відповідь на питання 15.';
+ document.getElementById('cells').innerHTML=SP.map(s=>{const h=hint(s.from);return `<div class="cellform"><div class="s">${s.n}</div>
+ <label class="q">Бажання на 12 тижнів</label><input type="text" data-w="${s.id}" value="${esc(S.w[s.id])}">
+ <label class="q" style="font-weight:400;font-size:14px">Перший крок, до 15 хвилин</label><input type="text" data-st="${s.id}" value="${esc(S.st[s.id])}">
+ ${h?`<div class="hint">${h}</div>`:''}</div>`}).join('');
+ document.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{S.w[i.dataset.w]=i.value;save()});
+ document.querySelectorAll('[data-st]').forEach(i=>i.oninput=()=>{S.st[i.dataset.st]=i.value;save()});
+ if(!S.st[S.focus]&&(S.a[20]||'').trim()){S.st[S.focus]=S.a[20].trim();save();renderBuild()}
+}
+const MK={0:'',1:'✓',2:'→',3:'○'};
+function renderResult(){
+ document.getElementById('r_promise').textContent=S.promise||'—';
+ S.m=S.m||{};
+ document.getElementById('r_grid').innerHTML=SP.map(s=>{const m=S.m[s.id]||0;return `<div class="cell ${m==1?'done':''} ${m==3?'let':''} ${s.id==S.focus?'focus':''}" data-c="${s.id}"><div class="s">${s.n}</div><div class="w">${esc(S.w[s.id])||'<span style="color:#C9B2A6">порожньо</span>'}</div><div class="mk">${MK[m]}</div></div>`}).join('');
+ document.querySelectorAll('[data-c]').forEach(c=>c.onclick=()=>{const id=c.dataset.c;S.m[id]=((S.m[id]||0)+1)%4;save();renderResult()});
+ const closed=SP.map(s=>[1,3].includes(S.m[s.id]||0));const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ document.getElementById('bingo').style.display=L.some(l=>l.every(i=>closed[i]))?'block':'none';
+ const order=[S.focus].concat(SP.map(s=>s.id).filter(i=>i!=S.focus)).filter(i=>(S.w[i]||'').trim());
+ const W=[];for(let i=1;i<=12;i++){let t=[];const id=order[i-1];
+  if(id){const s=SP.find(x=>x.id==id);t.push(`Старт: <i>${esc(S.w[id])}</i> (${s.n}).`+((S.st[id]||'').trim()?` Перший крок: ${esc(S.st[id])}.`:''))}
+  if(i%2==0)t.push('Перевірка бінго: що закрито, де стрілка, що відпустити.');
+  if(i==12)t.push('Підсумок циклу і тиждень видиху без цілей. Потім нова картка.');
+  if(!t.length)t.push('Продовжую розпочате. Застрягла клітинка — зменшую крок удвічі.');
+  W.push(`<label class="week ${S.wk[i]?'ok':''}"><input type="checkbox" data-wk="${i}" ${S.wk[i]?'checked':''}><div><b>Тиждень ${i}</b><span>${t.join(' ')}</span></div></label>`)}
+ document.getElementById('r_weeks').innerHTML=W.join('');
+ document.querySelectorAll('[data-wk]').forEach(c=>c.onchange=()=>{S.wk[c.dataset.wk]=c.checked;save();renderResult()});
+ const op=[1,14,16].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_opory').innerHTML=op.length?op.map(esc).join('<br>'):'Відповіді 1, 14 і 16 стануть вашими опорами.';
+ const lv=[5,12,13].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_leave').innerHTML=lv.length?lv.map(esc).join('<br>'):'Відповіді 5, 12 і 13.';
+}
+function go(n){S.step=n;save();['s1','s2','s3'].forEach((s,i)=>document.getElementById(s).classList.toggle('hide',i+1!=n));
+ ['st1','st2','st3'].forEach((s,i)=>document.getElementById(s).classList.toggle('on',i<n));
+ if(n==1)renderQs();if(n==2)renderBuild();if(n==3)renderResult();window.scrollTo({top:0,behavior:'smooth'})}
+function resetAll(){if(confirm('Почати новий цикл? Відповіді й карта цього циклу зітруться. Спершу збережіть PDF.')){S={a:{},w:{},st:{},wk:{},step:1};save();go(1)}}
+go(S.step||1);
+</script>
+</body>
+</html>
