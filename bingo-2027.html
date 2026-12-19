@@ -45,125 +45,133 @@ button{font:inherit;border:none;border-radius:100px;padding:13px 22px;cursor:poi
 .week.ok span{text-decoration:line-through;color:var(--mute)}
 .foot{font-size:12px;color:var(--mute);text-align:center;margin-top:30px}
 .hide{display:none}
+.lang{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}.lang button{padding:7px 14px;font-size:13px;background:transparent;border:1.5px solid var(--line);color:var(--mute)}.lang button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
 @media print{.noprint{display:none!important}body{background:#fff}.card{border:none;padding:0}.cell{min-height:110px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="eye">Живий кабінет · Опора 2027</div>
-  <h1>Бінго стійкості</h1>
-  <div class="it">20 питань → ваша карта на 12 тижнів → кроки по тижнях</div>
+  <div class="lang noprint"><button id="l_uk" onclick="setLang('uk')">Українською</button><button id="l_ru" onclick="setLang('ru')">По-русски</button></div>
+  <div class="eye" data-i="eye"></div>
+  <h1 data-i="title"></h1>
+  <div class="it" data-i="sub"></div>
   <div class="steps noprint"><div id="st1"></div><div id="st2"></div><div id="st3"></div></div>
 
   <!-- 1. Питання -->
   <section id="s1">
     <div class="card">
-      <p>Відповідайте письмово, першим, що спаде на думку. Можна коротко, можна щось пропустити. Усе зберігається лише у вашому браузері: ніхто, крім вас, цих відповідей не бачить.</p>
+      <p data-i="intro"></p>
       <div id="qs"></div>
     </div>
-    <div class="row noprint"><button class="pri" onclick="go(2)">Далі: складаю карту →</button></div>
+    <div class="row noprint"><button class="pri" onclick="go(2)" data-i="next1"></button></div>
   </section>
 
   <!-- 2. Карта -->
   <section id="s2" class="hide">
     <div class="card">
-      <h2>Складаємо карту</h2>
-      <p>Дев'ять клітинок — дев'ять сфер життя. У кожну одне невелике бажання на 12 тижнів: таке, щоб було зрозуміло, коли воно здійснилося. Під кожною сферою — ваші відповіді, які можуть підказати.</p>
-      <label class="q">Обіцянка собі на цей цикл</label>
-      <input type="text" id="promise" placeholder="Наприклад: я відпочиваю до того, як виснажуюсь">
+      <h2 data-i="build"></h2>
+      <p data-i="buildtxt"></p>
+      <label class="q" data-i="promise"></label>
+      <input type="text" id="promise" data-ph="promise_ph">
       <div class="hint" id="h_promise"></div>
-      <label class="q">Сфера фокусу: з неї почнемо</label>
+      <label class="q" data-i="focus"></label>
       <select id="focus"></select>
       <div class="hint" id="h_focus"></div>
       <div id="cells"></div>
-      <p class="hint" style="margin-top:16px">Перевірте кожне бажання: чи хотіла б я цього, чи хотів би я цього, якби ніхто ніколи не дізнався? Якщо ні, можливо, це чуже «треба».</p>
+      <p class="hint" style="margin-top:16px" data-i="check"></p>
     </div>
-    <div class="row noprint"><button class="sec" onclick="go(1)">← Питання</button><button class="pri" onclick="go(3)">Показати мою карту →</button></div>
+    <div class="row noprint"><button class="sec" onclick="go(1)" data-i="back1"></button><button class="pri" onclick="go(3)" data-i="next2"></button></div>
   </section>
 
   <!-- 3. Результат -->
   <section id="s3" class="hide">
     <div class="card">
-      <h2>Моя карта</h2>
-      <div class="prom"><small>Обіцянка собі</small><div id="r_promise"></div></div>
+      <h2 data-i="mymap"></h2>
+      <div class="prom"><small data-i="promise_s"></small><div id="r_promise"></div></div>
       <div class="grid" id="r_grid"></div>
-      <div class="legend"><span>Натисніть на клітинку:</span><span>✓ здійснилося</span><span>→ рухаюсь</span><span>○ відпускаю</span></div>
-      <div class="bingo" id="bingo">Бінго! Лінія зібрана. Відсвяткуйте чимось із ваших опор.</div>
+      <div class="legend" data-i="legend"></div>
+      <div class="bingo" id="bingo" data-i="bingo"></div>
     </div>
     <div class="card">
-      <h2>12 тижнів по кроках</h2>
-      <p class="it" style="font-size:17px">Одне нове бажання на тиждень, починаючи зі сфери фокусу. Перевірки бінго — раз на два тижні.</p>
+      <h2 data-i="weeks"></h2>
+      <p class="it" style="font-size:17px" data-i="weekstxt"></p>
       <div id="r_weeks"></div>
     </div>
     <div class="card">
-      <h2>Мої опори</h2>
+      <h2 data-i="opory"></h2>
       <p id="r_opory"></p>
-      <h2>Що залишаю у 2026-му</h2>
+      <h2 data-i="leave"></h2>
       <p id="r_leave"></p>
     </div>
     <div class="row noprint">
-      <button class="sec" onclick="go(2)">← Змінити карту</button>
-      <button class="pri" onclick="window.print()">Зберегти PDF / роздрукувати</button>
+      <button class="sec" onclick="go(2)" data-i="back2"></button>
+      <button class="pri" onclick="window.print()" data-i="pdf"></button>
     </div>
-    <div class="row noprint"><button class="sec" style="flex:1" onclick="resetAll()">Почати новий цикл</button></div>
+    <div class="row noprint"><button class="sec" style="flex:1" onclick="resetAll()" data-i="reset"></button></div>
   </section>
 
-  <div class="foot">Створено психологинею Альоною Браславською · AB Psychology<br>Місія — щоб кожна людина навчилася розуміти себе та інших і стала трохи сама собі психологом.</div>
+  <div class="foot" data-i="foot"></div>
 </div>
 <script>
 const K='bingo2027_v1';
-const SP=[
- {id:'energy',n:'Енергія і стан',from:[5,16]},
- {id:'body',n:'Сон і тіло',from:[5,16]},
- {id:'thoughts',n:'Думки',from:[11,18]},
- {id:'emo',n:'Емоції',from:[2,8]},
- {id:'partner',n:'Партнерство',from:[7,17]},
- {id:'close',n:'Близькі',from:[4,7,17]},
- {id:'work',n:'Робота і реалізація',from:[12,9]},
- {id:'money',n:'Гроші й безпека',from:[12,18]},
- {id:'joy',n:'Живість',from:[1,3]}
-];
-const Q=[
- ['Що було',[
- 'Коли цього року мені було по-справжньому добре? Що саме робило ці моменти такими?',
- 'Яке почуття супроводжувало мене найчастіше?',
- 'Що я цього року зробила чи зробив уперше?',
- 'Кому я хочу подякувати за цей рік, і чи знає про це ця людина?',
- 'Що забирало в мене найбільше сил?',
- 'Від чого вдалося відмовитися без жалю?',
- 'Яка важлива розмова так і лишилася несказаною?',
- 'У чому я цього року діяла чи діяв усупереч собі?',
- 'Що мене здивувало в собі?',
- 'Що з цього року хочу забрати з собою в наступний?']],
- ['Що далі',[
- 'Яка думка про себе звучала в голові найчастіше?',
- 'Що я відкладаю вже не перший рік?',
- 'Яке «треба» вже час відпустити?',
- 'Що в моєму житті вже добре і має залишитися?',
- 'Яка сфера життя отримала найменше уваги?',
- 'Що допомагало відновитися після важких днів?',
- 'Кого або що я хочу мати поруч наступного року?',
- 'Чого я боюся в наступному році? Що з цього залежить від мене?',
- 'Якою фразою я хочу описати 2027-й наприкінці?',
- 'Який перший маленький крок можна зробити вже цього тижня?']]
-];
+const SPF=[['energy',[5,16]],['body',[5,16]],['thoughts',[11,18]],['emo',[2,8]],['partner',[7,17]],['close',[4,7,17]],['work',[12,9]],['money',[12,18]],['joy',[1,3]]];
+const L10={
+uk:{eye:'Живий кабінет · Опора 2027',title:'Бінго стійкості',sub:'20 питань → ваша карта на 12 тижнів → кроки по тижнях',
+intro:'Відповідайте письмово, першим, що спаде на думку. Можна коротко, можна щось пропустити. Усе зберігається лише у вашому браузері: ніхто, крім вас, цих відповідей не бачить.',
+next1:'Далі: складаю карту →',build:'Складаємо карту',buildtxt:"Дев'ять клітинок — дев'ять сфер життя. У кожну одне невелике бажання на 12 тижнів: таке, щоб було зрозуміло, коли воно здійснилося. Під кожною сферою — ваші відповіді, які можуть підказати.",
+promise:'Обіцянка собі на цей цикл',promise_ph:'Наприклад: я відпочиваю до того, як виснажуюсь',focus:'Сфера фокусу: з неї почнемо',
+check:'Перевірте кожне бажання: чи хотіла б я цього, чи хотів би я цього, якби ніхто ніколи не дізнався? Якщо ні, можливо, це чуже «треба».',
+back1:'← Питання',next2:'Показати мою карту →',mymap:'Моя карта',promise_s:'Обіцянка собі',
+legend:'<span>Натисніть на клітинку:</span><span>✓ здійснилося</span><span>→ рухаюсь</span><span>○ відпускаю</span>',
+bingo:'Бінго! Лінія зібрана. Відсвяткуйте чимось із ваших опор.',weeks:'12 тижнів по кроках',weekstxt:'Одне нове бажання на тиждень, починаючи зі сфери фокусу. Перевірки бінго — раз на два тижні.',
+opory:'Мої опори',leave:'Що залишаю у 2026-му',back2:'← Змінити карту',pdf:'Зберегти PDF / роздрукувати',reset:'Почати новий цикл',
+foot:'Створено психологинею Альоною Браславською · AB Psychology<br>Місія — щоб кожна людина навчилася розуміти себе та інших і стала трохи сама собі психологом.',
+wish:'Бажання на 12 тижнів',step:'Перший крок, до 15 хвилин',yours:'Ваші відповіді: ',a19:'Відповідь 19: ',h19:'Підказка: відповідь на питання 19.',a15:'Відповідь 15: ',h15:'Підказка: відповідь на питання 15.',
+empty:'порожньо',start:'Старт',first:'Перший крок',chk:'Перевірка бінго: що закрито, де стрілка, що відпустити.',fin:'Підсумок циклу і тиждень видиху без цілей. Потім нова картка.',
+cont:'Продовжую розпочате. Застрягла клітинка — зменшую крок удвічі.',wk:'Тиждень',opd:'Відповіді 1, 14 і 16 стануть вашими опорами.',lvd:'Відповіді 5, 12 і 13.',
+conf:'Почати новий цикл? Відповіді й карта цього циклу зітруться. Спершу збережіть PDF.',
+sp:['Енергія і стан','Сон і тіло','Думки','Емоції','Партнерство','Близькі','Робота і реалізація','Гроші й безпека','Живість'],
+q:[['Що було',['Коли цього року мені було по-справжньому добре? Що саме робило ці моменти такими?','Яке почуття супроводжувало мене найчастіше?','Що я цього року зробила чи зробив уперше?','Кому я хочу подякувати за цей рік, і чи знає про це ця людина?','Що забирало в мене найбільше сил?','Від чого вдалося відмовитися без жалю?','Яка важлива розмова так і лишилася несказаною?','У чому я цього року діяла чи діяв усупереч собі?','Що мене здивувало в собі?','Що з цього року хочу забрати з собою в наступний?']],
+['Що далі',['Яка думка про себе звучала в голові найчастіше?','Що я відкладаю вже не перший рік?','Яке «треба» вже час відпустити?','Що в моєму житті вже добре і має залишитися?','Яка сфера життя отримала найменше уваги?','Що допомагало відновитися після важких днів?','Кого або що я хочу мати поруч наступного року?','Чого я боюся в наступному році? Що з цього залежить від мене?','Якою фразою я хочу описати 2027-й наприкінці?','Який перший маленький крок можна зробити вже цього тижня?']]]},
+ru:{eye:'Живой кабинет · Опора 2027',title:'Бинго устойчивости',sub:'20 вопросов → ваша карта на 12 недель → шаги по неделям',
+intro:'Отвечайте письменно, первым, что приходит в голову. Можно коротко, можно что-то пропустить. Всё хранится только в вашем браузере: никто, кроме вас, этих ответов не видит.',
+next1:'Дальше: составляю карту →',build:'Составляем карту',buildtxt:'Девять клеток — девять сфер жизни. В каждую одно небольшое желание на 12 недель: такое, чтобы было понятно, когда оно сбылось. Под каждой сферой — ваши ответы, которые могут подсказать.',
+promise:'Обещание себе на этот цикл',promise_ph:'Например: я отдыхаю до того, как выдохнусь',focus:'Сфера фокуса: с неё начнём',
+check:'Проверьте каждое желание: хотела бы я этого, хотел бы я этого, если бы никто никогда не узнал? Если нет, возможно, это чужое «надо».',
+back1:'← Вопросы',next2:'Показать мою карту →',mymap:'Моя карта',promise_s:'Обещание себе',
+legend:'<span>Нажмите на клетку:</span><span>✓ сбылось</span><span>→ в пути</span><span>○ отпускаю</span>',
+bingo:'Бинго! Линия собрана. Отпразднуйте чем-то из ваших опор.',weeks:'12 недель по шагам',weekstxt:'Одно новое желание в неделю, начиная со сферы фокуса. Проверки бинго — раз в две недели.',
+opory:'Мои опоры',leave:'Что оставляю в 2026-м',back2:'← Изменить карту',pdf:'Сохранить PDF / распечатать',reset:'Начать новый цикл',
+foot:'Создано психологом Алёной Браславской · AB Psychology<br>Миссия — чтобы каждый человек научился понимать себя и других и стал немного сам себе психологом.',
+wish:'Желание на 12 недель',step:'Первый шаг, до 15 минут',yours:'Ваши ответы: ',a19:'Ответ 19: ',h19:'Подсказка: ответ на вопрос 19.',a15:'Ответ 15: ',h15:'Подсказка: ответ на вопрос 15.',
+empty:'пусто',start:'Старт',first:'Первый шаг',chk:'Проверка бинго: что закрыто, где стрелка, что отпустить.',fin:'Итог цикла и неделя выдоха без целей. Потом новая карта.',
+cont:'Продолжаю начатое. Застряла клетка — уменьшаю шаг вдвое.',wk:'Неделя',opd:'Ответы 1, 14 и 16 станут вашими опорами.',lvd:'Ответы 5, 12 и 13.',
+conf:'Начать новый цикл? Ответы и карта этого цикла сотрутся. Сначала сохраните PDF.',
+sp:['Энергия и состояние','Сон и тело','Мысли','Эмоции','Партнёрство','Близкие','Работа и реализация','Деньги и безопасность','Живость'],
+q:[['Что было',['Когда в этом году мне было по-настоящему хорошо? Что именно делало эти моменты такими?','Какое чувство сопровождало меня чаще всего?','Что я в этом году сделала или сделал впервые?','Кого я хочу поблагодарить за этот год, и знает ли об этом этот человек?','Что забирало у меня больше всего сил?','От чего удалось отказаться без сожаления?','Какой важный разговор так и остался несостоявшимся?','В чём я в этом году поступала или поступал вопреки себе?','Что меня удивило в себе?','Что из этого года хочу забрать с собой в следующий?']],
+['Что дальше',['Какая мысль о себе звучала в голове чаще всего?','Что я откладываю уже не первый год?','Какое «надо» пора отпустить?','Что в моей жизни уже хорошо и должно остаться?','Какой сфере жизни досталось меньше всего внимания?','Что помогало восстановиться после тяжёлых дней?','Кого или что я хочу иметь рядом в следующем году?','Чего я боюсь в следующем году? Что из этого зависит от меня?','Какой фразой я хочу описать 2027-й в конце?','Какой первый маленький шаг можно сделать уже на этой неделе?']]]}
+};
+let LANG;try{LANG=localStorage.getItem('bingo_lang')}catch(e){}
+if(!LANG)LANG=(navigator.language||'').startsWith('ru')?'ru':'uk';
+const T=k=>L10[LANG][k];
+const SP=()=>SPF.map(([id,from],i)=>({id,from,n:T('sp')[i]}));
 let S=load();
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 S.a=S.a||{};S.w=S.w||{};S.st=S.st||{};S.wk=S.wk||{};S.step=S.step||1;
 const esc=t=>(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function renderQs(){let n=0,h='';Q.forEach(([g,qs])=>{h+=`<div class="grp">${g}</div>`;qs.forEach(q=>{n++;h+=`<label class="q">${n}. ${q}</label><textarea data-q="${n}">${esc(S.a[n])}</textarea>`})});
+function renderQs(){let n=0,h='';T('q').forEach(([g,qs])=>{h+=`<div class="grp">${g}</div>`;qs.forEach(q=>{n++;h+=`<label class="q">${n}. ${q}</label><textarea data-q="${n}">${esc(S.a[n])}</textarea>`})});
  const el=document.getElementById('qs');el.innerHTML=h;el.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{S.a[t.dataset.q]=t.value;save()})}
-function hint(nums){const parts=nums.filter(n=>(S.a[n]||'').trim()).map(n=>`<b>${n}.</b> ${esc(S.a[n].trim())}`);return parts.length?'Ваші відповіді: '+parts.join(' · '):''}
+function hint(nums){const parts=nums.filter(n=>(S.a[n]||'').trim()).map(n=>`<b>${n}.</b> ${esc(S.a[n].trim())}`);return parts.length?T('yours')+parts.join(' · '):''}
 function renderBuild(){
  const p=document.getElementById('promise');p.value=S.promise||'';p.oninput=()=>{S.promise=p.value;save()};
- document.getElementById('h_promise').innerHTML=(S.a[19]||'').trim()?'Відповідь 19: '+esc(S.a[19]):'Підказка: відповідь на питання 19.';
- const f=document.getElementById('focus');f.innerHTML=SP.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');f.value=S.focus||'energy';
+ document.getElementById('h_promise').innerHTML=(S.a[19]||'').trim()?T('a19')+esc(S.a[19]):T('h19');
+ const f=document.getElementById('focus');f.innerHTML=SP().map(s=>`<option value="${s.id}">${s.n}</option>`).join('');f.value=S.focus||'energy';
  f.onchange=()=>{S.focus=f.value;save()};S.focus=f.value;
- document.getElementById('h_focus').innerHTML=(S.a[15]||'').trim()?'Відповідь 15: '+esc(S.a[15]):'Підказка: відповідь на питання 15.';
- document.getElementById('cells').innerHTML=SP.map(s=>{const h=hint(s.from);return `<div class="cellform"><div class="s">${s.n}</div>
- <label class="q">Бажання на 12 тижнів</label><input type="text" data-w="${s.id}" value="${esc(S.w[s.id])}">
- <label class="q" style="font-weight:400;font-size:14px">Перший крок, до 15 хвилин</label><input type="text" data-st="${s.id}" value="${esc(S.st[s.id])}">
+ document.getElementById('h_focus').innerHTML=(S.a[15]||'').trim()?T('a15')+esc(S.a[15]):T('h15');
+ document.getElementById('cells').innerHTML=SP().map(s=>{const h=hint(s.from);return `<div class="cellform"><div class="s">${s.n}</div>
+ <label class="q">${T('wish')}</label><input type="text" data-w="${s.id}" value="${esc(S.w[s.id])}">
+ <label class="q" style="font-weight:400;font-size:14px">${T('step')}</label><input type="text" data-st="${s.id}" value="${esc(S.st[s.id])}">
  ${h?`<div class="hint">${h}</div>`:''}</div>`}).join('');
  document.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{S.w[i.dataset.w]=i.value;save()});
  document.querySelectorAll('[data-st]').forEach(i=>i.oninput=()=>{S.st[i.dataset.st]=i.value;save()});
@@ -173,27 +181,33 @@ const MK={0:'',1:'✓',2:'→',3:'○'};
 function renderResult(){
  document.getElementById('r_promise').textContent=S.promise||'—';
  S.m=S.m||{};
- document.getElementById('r_grid').innerHTML=SP.map(s=>{const m=S.m[s.id]||0;return `<div class="cell ${m==1?'done':''} ${m==3?'let':''} ${s.id==S.focus?'focus':''}" data-c="${s.id}"><div class="s">${s.n}</div><div class="w">${esc(S.w[s.id])||'<span style="color:#C9B2A6">порожньо</span>'}</div><div class="mk">${MK[m]}</div></div>`}).join('');
+ document.getElementById('r_grid').innerHTML=SP().map(s=>{const m=S.m[s.id]||0;return `<div class="cell ${m==1?'done':''} ${m==3?'let':''} ${s.id==S.focus?'focus':''}" data-c="${s.id}"><div class="s">${s.n}</div><div class="w">${esc(S.w[s.id])||`<span style="color:#C9B2A6">${T('empty')}</span>`}</div><div class="mk">${MK[m]}</div></div>`}).join('');
  document.querySelectorAll('[data-c]').forEach(c=>c.onclick=()=>{const id=c.dataset.c;S.m[id]=((S.m[id]||0)+1)%4;save();renderResult()});
- const closed=SP.map(s=>[1,3].includes(S.m[s.id]||0));const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const closed=SP().map(s=>[1,3].includes(S.m[s.id]||0));const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
  document.getElementById('bingo').style.display=L.some(l=>l.every(i=>closed[i]))?'block':'none';
- const order=[S.focus].concat(SP.map(s=>s.id).filter(i=>i!=S.focus)).filter(i=>(S.w[i]||'').trim());
+ const order=[S.focus].concat(SP().map(s=>s.id).filter(i=>i!=S.focus)).filter(i=>(S.w[i]||'').trim());
  const W=[];for(let i=1;i<=12;i++){let t=[];const id=order[i-1];
-  if(id){const s=SP.find(x=>x.id==id);t.push(`Старт: <i>${esc(S.w[id])}</i> (${s.n}).`+((S.st[id]||'').trim()?` Перший крок: ${esc(S.st[id])}.`:''))}
-  if(i%2==0)t.push('Перевірка бінго: що закрито, де стрілка, що відпустити.');
-  if(i==12)t.push('Підсумок циклу і тиждень видиху без цілей. Потім нова картка.');
-  if(!t.length)t.push('Продовжую розпочате. Застрягла клітинка — зменшую крок удвічі.');
-  W.push(`<label class="week ${S.wk[i]?'ok':''}"><input type="checkbox" data-wk="${i}" ${S.wk[i]?'checked':''}><div><b>Тиждень ${i}</b><span>${t.join(' ')}</span></div></label>`)}
+  if(id){const s=SP().find(x=>x.id==id);t.push(`${T('start')}: <i>${esc(S.w[id])}</i> (${s.n}).`+((S.st[id]||'').trim()?` ${T('first')}: ${esc(S.st[id])}.`:''))}
+  if(i%2==0)t.push(T('chk'));
+  if(i==12)t.push(T('fin'));
+  if(!t.length)t.push(T('cont'));
+  W.push(`<label class="week ${S.wk[i]?'ok':''}"><input type="checkbox" data-wk="${i}" ${S.wk[i]?'checked':''}><div><b>${T('wk')} ${i}</b><span>${t.join(' ')}</span></div></label>`)}
  document.getElementById('r_weeks').innerHTML=W.join('');
  document.querySelectorAll('[data-wk]').forEach(c=>c.onchange=()=>{S.wk[c.dataset.wk]=c.checked;save();renderResult()});
- const op=[1,14,16].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_opory').innerHTML=op.length?op.map(esc).join('<br>'):'Відповіді 1, 14 і 16 стануть вашими опорами.';
- const lv=[5,12,13].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_leave').innerHTML=lv.length?lv.map(esc).join('<br>'):'Відповіді 5, 12 і 13.';
+ const op=[1,14,16].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_opory').innerHTML=op.length?op.map(esc).join('<br>'):T('opd');
+ const lv=[5,12,13].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_leave').innerHTML=lv.length?lv.map(esc).join('<br>'):T('lvd');
 }
 function go(n){S.step=n;save();['s1','s2','s3'].forEach((s,i)=>document.getElementById(s).classList.toggle('hide',i+1!=n));
  ['st1','st2','st3'].forEach((s,i)=>document.getElementById(s).classList.toggle('on',i<n));
  if(n==1)renderQs();if(n==2)renderBuild();if(n==3)renderResult();window.scrollTo({top:0,behavior:'smooth'})}
-function resetAll(){if(confirm('Почати новий цикл? Відповіді й карта цього циклу зітруться. Спершу збережіть PDF.')){S={a:{},w:{},st:{},wk:{},step:1};save();go(1)}}
-go(S.step||1);
+function resetAll(){if(confirm(T('conf'))){S={a:{},w:{},st:{},wk:{},step:1};save();go(1)}}
+function setLang(l){LANG=l;try{localStorage.setItem('bingo_lang',l)}catch(e){}
+ document.documentElement.lang=l;document.title=T('title')+' 2027 · AB Psychology';
+ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=T(e.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
+ document.getElementById('l_uk').classList.toggle('on',l=='uk');document.getElementById('l_ru').classList.toggle('on',l=='ru');
+ go(S.step||1)}
+setLang(LANG);
 </script>
 </body>
 </html>
