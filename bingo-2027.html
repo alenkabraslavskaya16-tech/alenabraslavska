@@ -103,6 +103,16 @@ button{font:inherit;border:none;border-radius:100px;padding:13px 22px;cursor:poi
       <h2 data-i="leave"></h2>
       <p id="r_leave"></p>
     </div>
+    <div class="card noprint">
+      <h2 data-i="cal"></h2>
+      <p data-i="caltxt"></p>
+      <div class="row" style="margin-top:8px">
+        <label style="flex:1"><span style="font-size:13px;color:var(--mute)" data-i="cald"></span><input type="date" id="cal_d" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit"></label>
+        <label style="flex:1"><span style="font-size:13px;color:var(--mute)" data-i="calt"></span><input type="time" id="cal_t" value="21:00" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit"></label>
+      </div>
+      <div class="row"><button class="pri" onclick="toICS()" data-i="calb"></button></div>
+      <div class="hint" data-i="calh"></div>
+    </div>
     <div class="row noprint">
       <button class="sec" onclick="go(2)" data-i="back2"></button>
       <button class="pri" onclick="window.print()" data-i="pdf"></button>
@@ -116,7 +126,7 @@ button{font:inherit;border:none;border-radius:100px;padding:13px 22px;cursor:poi
 const K='bingo2027_v1';
 const SPF=[['energy',[5,16]],['body',[5,16]],['thoughts',[11,18]],['emo',[2,8]],['partner',[7,17]],['close',[4,7,17]],['work',[12,9]],['money',[12,18]],['joy',[1,3]]];
 const L10={
-uk:{eye:'Живий кабінет · Опора 2027',title:'Бінго стійкості',sub:'20 питань → ваша карта на 12 тижнів → кроки по тижнях',
+uk:{cal:'У календар',caltxt:'Дванадцять подій, по одній на тиждень: що робити цього тижня, перевірки бінго і підсумок. Нагадування за 10 хвилин.',cald:'Дата старту',calt:'Час',calb:'Завантажити файл календаря',calh:'iPhone: відкрийте файл → «Додати все». Google Календар: на комп\'ютері Налаштування → Імпорт. Android: відкрийте файл у застосунку календаря.',calname:'Бінго стійкості',eye:'Живий кабінет · Опора 2027',title:'Бінго стійкості',sub:'20 питань → ваша карта на 12 тижнів → кроки по тижнях',
 intro:'Відповідайте письмово, першим, що спаде на думку. Можна коротко, можна щось пропустити. Усе зберігається лише у вашому браузері: ніхто, крім вас, цих відповідей не бачить.',
 next1:'Далі: складаю карту →',build:'Складаємо карту',buildtxt:"Дев'ять клітинок — дев'ять сфер життя. У кожну одне невелике бажання на 12 тижнів: таке, щоб було зрозуміло, коли воно здійснилося. Під кожною сферою — ваші відповіді, які можуть підказати.",
 promise:'Обіцянка собі на цей цикл',promise_ph:'Наприклад: я відпочиваю до того, як виснажуюсь',focus:'Сфера фокусу: з неї почнемо',
@@ -133,7 +143,7 @@ conf:'Почати новий цикл? Відповіді й карта цьо�
 sp:['Енергія і стан','Сон і тіло','Думки','Емоції','Партнерство','Близькі','Робота і реалізація','Гроші й безпека','Живість'],
 q:[['Що було',['Коли цього року мені було по-справжньому добре? Що саме робило ці моменти такими?','Яке почуття супроводжувало мене найчастіше?','Що я цього року зробила чи зробив уперше?','Кому я хочу подякувати за цей рік, і чи знає про це ця людина?','Що забирало в мене найбільше сил?','Від чого вдалося відмовитися без жалю?','Яка важлива розмова так і лишилася несказаною?','У чому я цього року діяла чи діяв усупереч собі?','Що мене здивувало в собі?','Що з цього року хочу забрати з собою в наступний?']],
 ['Що далі',['Яка думка про себе звучала в голові найчастіше?','Що я відкладаю вже не перший рік?','Яке «треба» вже час відпустити?','Що в моєму житті вже добре і має залишитися?','Яка сфера життя отримала найменше уваги?','Що допомагало відновитися після важких днів?','Кого або що я хочу мати поруч наступного року?','Чого я боюся в наступному році? Що з цього залежить від мене?','Якою фразою я хочу описати 2027-й наприкінці?','Який перший маленький крок можна зробити вже цього тижня?']]]},
-ru:{eye:'Живой кабинет · Опора 2027',title:'Бинго устойчивости',sub:'20 вопросов → ваша карта на 12 недель → шаги по неделям',
+ru:{cal:'В календарь',caltxt:'Двенадцать событий, по одному на неделю: что делать на этой неделе, проверки бинго и итог. Напоминание за 10 минут.',cald:'Дата старта',calt:'Время',calb:'Скачать файл календаря',calh:'iPhone: откройте файл → «Добавить все». Google Календарь: на компьютере Настройки → Импорт. Android: откройте файл в приложении календаря.',calname:'Бинго устойчивости',eye:'Живой кабинет · Опора 2027',title:'Бинго устойчивости',sub:'20 вопросов → ваша карта на 12 недель → шаги по неделям',
 intro:'Отвечайте письменно, первым, что приходит в голову. Можно коротко, можно что-то пропустить. Всё хранится только в вашем браузере: никто, кроме вас, этих ответов не видит.',
 next1:'Дальше: составляю карту →',build:'Составляем карту',buildtxt:'Девять клеток — девять сфер жизни. В каждую одно небольшое желание на 12 недель: такое, чтобы было понятно, когда оно сбылось. Под каждой сферой — ваши ответы, которые могут подсказать.',
 promise:'Обещание себе на этот цикл',promise_ph:'Например: я отдыхаю до того, как выдохнусь',focus:'Сфера фокуса: с неё начнём',
@@ -186,17 +196,34 @@ function renderResult(){
  const closed=SP().map(s=>[1,3].includes(S.m[s.id]||0));const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
  document.getElementById('bingo').style.display=L.some(l=>l.every(i=>closed[i]))?'block':'none';
  const order=[S.focus].concat(SP().map(s=>s.id).filter(i=>i!=S.focus)).filter(i=>(S.w[i]||'').trim());
- const W=[];for(let i=1;i<=12;i++){let t=[];const id=order[i-1];
+ const W=[];WP=[];for(let i=1;i<=12;i++){let t=[];const id=order[i-1];
   if(id){const s=SP().find(x=>x.id==id);t.push(`${T('start')}: <i>${esc(S.w[id])}</i> (${s.n}).`+((S.st[id]||'').trim()?` ${T('first')}: ${esc(S.st[id])}.`:''))}
   if(i%2==0)t.push(T('chk'));
   if(i==12)t.push(T('fin'));
   if(!t.length)t.push(T('cont'));
-  W.push(`<label class="week ${S.wk[i]?'ok':''}"><input type="checkbox" data-wk="${i}" ${S.wk[i]?'checked':''}><div><b>${T('wk')} ${i}</b><span>${t.join(' ')}</span></div></label>`)}
- document.getElementById('r_weeks').innerHTML=W.join('');
+  WP.push(t.join(' ').replace(/<[^>]+>/g,''));W.push(`<label class="week ${S.wk[i]?'ok':''}"><input type="checkbox" data-wk="${i}" ${S.wk[i]?'checked':''}><div><b>${T('wk')} ${i}</b><span>${t.join(' ')}</span></div></label>`)}
+ document.getElementById('r_weeks').innerHTML=W.join('');const cd=document.getElementById('cal_d');if(cd&&!cd.value){const n=new Date();cd.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
  document.querySelectorAll('[data-wk]').forEach(c=>c.onchange=()=>{S.wk[c.dataset.wk]=c.checked;save();renderResult()});
  const op=[1,14,16].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_opory').innerHTML=op.length?op.map(esc).join('<br>'):T('opd');
  const lv=[5,12,13].map(n=>(S.a[n]||'').trim()).filter(Boolean);document.getElementById('r_leave').innerHTML=lv.length?lv.map(esc).join('<br>'):T('lvd');
 }
+let WP=[];
+function toICS(){const d=document.getElementById('cal_d').value,t=document.getElementById('cal_t').value||'21:00';
+ if(!d){document.getElementById('cal_d').focus();return}
+ const p=n=>String(n).padStart(2,'0'),[y,m,dd]=d.split('-').map(Number),[hh,mm]=t.split(':').map(Number);
+ const e=v=>v.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+ const now=new Date(),st=now.getUTCFullYear()+p(now.getUTCMonth()+1)+p(now.getUTCDate())+'T'+p(now.getUTCHours())+p(now.getUTCMinutes())+'00Z';
+ let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AB Psychology//Bingo//UK','CALSCALE:GREGORIAN'];
+ const url=location.href.split('#')[0];
+ if(!WP.length)return;WP.forEach((txt,i)=>{const a=new Date(y,m-1,dd+7*i,hh,mm),b=new Date(a.getTime()+15*60000);
+  const f=x=>x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+'T'+p(x.getHours())+p(x.getMinutes())+'00';
+  L.push('BEGIN:VEVENT','UID:bingo-'+d+'-'+(i+1)+'@abpsychology','DTSTAMP:'+st,'DTSTART:'+f(a),'DTEND:'+f(b),
+  'SUMMARY:'+e(T('calname')+' · '+T('wk')+' '+(i+1)),
+  'DESCRIPTION:'+e((S.promise?T('promise_s')+': '+S.promise+'\n\n':'')+txt+'\n\n'+url),
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(T('calname')),'TRIGGER:-PT10M','END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');
+ const blob=new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='bingo-2027.ics';document.body.appendChild(a);a.click();a.remove()}
 function go(n){S.step=n;save();['s1','s2','s3'].forEach((s,i)=>document.getElementById(s).classList.toggle('hide',i+1!=n));
  ['st1','st2','st3'].forEach((s,i)=>document.getElementById(s).classList.toggle('on',i<n));
  if(n==1)renderQs();if(n==2)renderBuild();if(n==3)renderResult();window.scrollTo({top:0,behavior:'smooth'})}
